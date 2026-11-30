@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-30",
+  "request": {
+    "method": "POST",
+    "path": "/explorer.aspx",
+    "action": "select a section"
+  },
+  "response": {
+    "record_type": "updatePanel",
+    "declared_content_length": 2898,
+    "unicode_code_points": 2896,
+    "supplementary_characters": 2
+  },
+  "sanitization": "Record type and length metadata only. Host, headers, request fields and response content omitted."
+}

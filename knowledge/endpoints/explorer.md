@@ -16,7 +16,7 @@ ASP.NET WebForms page. Everything is a **postback** of the whole form to `/explo
   - `ctl00$ScriptManagerWindow = <panel>|<event target>`
   - `__EVENTTARGET`, `__EVENTARGUMENT`
   - `__ASYNCPOST = true`
-- Reply: `text/plain` delta, records `length|type|id|content|` (`updatePanel`, `hiddenField` incl. new `__VIEWSTATE`, `pageRedirect`, `error`). Apply `hiddenField` values before the next postback.
+- Reply: `text/plain` delta, records `length|type|id|content|` (`updatePanel`, `hiddenField` incl. new `__VIEWSTATE`, `pageRedirect`, `error`). The length counts UTF-16 code units, so a supplementary character such as an emoji counts as two. Verified in the [2026-11-30 delta capture](../captures/explorer-delta-2026-11-30.sanitized.json). Apply `hiddenField` values before the next postback.
 
 ## Tree (left panel)
 
