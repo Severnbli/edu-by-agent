@@ -77,6 +77,9 @@ class DeltaRecord:
     content: str
 
 
+_SUPPLEMENTARY_CHAR = re.compile(r"[\U00010000-\U0010FFFF]")
+
+
 def parse_delta(text: str) -> list[DeltaRecord]:
     """Parse an ASP.NET AJAX async postback reply (`len|type|id|content|` repeated)."""
     out: list[DeltaRecord] = []
@@ -88,9 +91,17 @@ def parse_delta(text: str) -> list[DeltaRecord]:
         rtype = text[j + 1 : k]
         m = text.index("|", k + 1)
         rid = text[k + 1 : m]
-        content = text[m + 1 : m + 1 + length]
-        out.append(DeltaRecord(rtype, rid, content))
-        i = m + 1 + length + 1  # skip trailing '|'
+        start = m + 1
+        end = start + length
+        # ASP.NET counts UTF-16 units. Supplementary characters take two units.
+        for match in _SUPPLEMENTARY_CHAR.finditer(text, start, end):
+            if match.start() >= end:
+                break
+            end -= 1
+        if text[end : end + 1] != "|":
+            raise ValueError("missing delta record terminator")
+        out.append(DeltaRecord(rtype, rid, text[start:end]))
+        i = end + 1
     return out
 
 

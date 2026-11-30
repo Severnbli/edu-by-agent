@@ -403,6 +403,15 @@ def test_parse_form_and_delta():
     ]
 
 
+def test_delta_lengths_count_utf16_units():
+    from edu_by.webforms import DeltaRecord, parse_delta
+
+    assert parse_delta("6|updatePanel|p1|📆я|🥇|2|hiddenField|state|ok|") == [
+        DeltaRecord("updatePanel", "p1", "📆я|🥇"),
+        DeltaRecord("hiddenField", "state", "ok"),
+    ]
+
+
 def test_har_redacts_guid_session_everywhere():
     from edu_by import har
 

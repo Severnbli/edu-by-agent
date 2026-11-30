@@ -65,6 +65,7 @@ The plan and status of one school's redesign are site data and live in the git-i
 ## Done
 
 - [x] Local photo collage via `edu photo-combine` and MCP `edu_photo_combine`; type 674 record editor support
+- [x] Parse async WebForms record lengths in UTF-16 units (2026-11-30)
 
 - [x] Codex primary: shared skills in `.agents/skills/`, project MCP registration, and compatibility links for Claude Code
 

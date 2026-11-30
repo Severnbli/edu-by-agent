@@ -34,6 +34,8 @@ Run commands from the repository root. Docker and Docker Compose are required. R
 
 This repo is **public** and holds only what is true of the constructor itself: endpoints, fields, quirks, tools, skills. Anything about a particular school site – its host, e-mail, section / template / module ids as facts about that site, redesign plans and status, screenshots, content – goes to the git-ignored `.session/notes/` (`.session/notes/site.md`: plan, status, live facts; larger files under `.session/design/…`). Examples in tracked files use `sch1.example.edu.by`. Before committing, `git grep` the diff for the site's host and e-mail.
 
+Before creating new site content, check `.session/notes/site.md` for the site's styling guidance.
+
 ## Git
 
 - All work is committed directly on the `dev` branch – no feature branches. `main` is updated only through a pull request from `dev` to `main`.
