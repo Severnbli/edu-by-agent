@@ -55,7 +55,11 @@ Everything goes through `./edu` from the repo root. Write commands only preview 
    ```
    For a news item without photos, skip this; the lists then show it without a picture.
 7. Check the draft: `./edu object show <news id>`. Give the user the `public_url` and the constructor to look at. The public page works only after publishing.
-8. Publish only when the user says so:
+8. Before publishing, check where the item belongs in the archive. Run `./edu objects <news-section> --pages 1 --json` again, then read more pages if the insertion point is farther down. Compare the new item's `dt_text` with the dates of the existing published news in display order. Skip images and drafts. Parse the dates as calendar dates, and use `./edu object show <id>` if a date is unclear.
+   - Keep newer news above the new item. Insert it before the first older news item, or after the last dated news item if all are newer or on the same day. Keep existing same-day items in their current order, ahead of the new one. If the archive already has conflicting dates around the insertion point, show the conflict before changing the order.
+   - If the item is already in the right place, skip sorting. Otherwise, use the complete current object order, including unpublished images and drafts, and move only the relevant news IDs. A read-only `./edu object sort <news-section> <new-id>` returns the complete required ID list in its validation message when the archive has other objects. Take the order from that list. A paginated sample is enough to compare nearby dates but cannot be used as the sort payload.
+   - Preview with `./edu object sort <news-section> <all-ids-in-new-order>`. Show the dates and headlines around the insertion point and get the user's OK for the reorder. Apply with `--token <preview-token>` while the new item is still a draft, then verify the saved order.
+9. Publish only when the user says so:
    ```bash
    ./edu object publish <news id>          # preview: published False -> True
    ./edu object publish <news id> --yes
@@ -66,7 +70,7 @@ Everything goes through `./edu` from the repo root. Write commands only preview 
 
 - `Applied and verified.` means the fields were re-read and match. Exit code 4 means applied, but the check found a difference: show the `mismatch` to the user.
 - `curl`/browser `sm.aspx?guid=<news id>` on the public host returns the cover (a 1×1 `NotBinary.png` means no cover).
-- After publishing, the news appears at the top of `./edu objects 1001/1431/1031 --pages 1` without the `-` mark, and its `public_url` shows the headline and the photos.
+- After publishing, check that the item has no `-` mark and sits between the expected dated neighbors in `./edu objects <news-section>` (limit `--pages` to the pages needed for this check). Check the same order in the public archive and open its `public_url` to verify the headline and photos.
 
 ## Editing an existing news item
 
@@ -78,6 +82,7 @@ Everything goes through `./edu` from the repo root. Write commands only preview 
 ```
 
 A published news item changes on the site at once (the preview says `[publish]`), so confirm with the user first. Each save sends all fields, so the publication state is kept unless you change it.
+If you change `dt_text`, check its neighbors again and preview any necessary reorder with the same procedure.
 
 ## Cover for an existing news item
 

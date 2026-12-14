@@ -23,11 +23,16 @@ Date, headline, annotation (propose one from the text if none is given, and let 
 5. `edu_object_create(section, type_id="534", values={"dt_text": "10.11.2026", "zag": "…", "name": "…", "txt": "…"})` → show the preview → confirm. Take the id from `result.ids`, since ids are reused.
 6. Cover: `edu_object_upload_image(<news id>, <path of the first photo>)` → preview → confirm. Skip it for a news item without photos.
 7. `edu_object(<news id>)`: check the fields, and give the user the `public_url`. The page shows only after publishing.
-8. Only when the user says so: `edu_object_update(id, published=true)` → preview (`published: false → true`, level `publish`) → confirm.
+8. Before publishing, call `edu_objects(section, pages=1)` again and read farther if needed. Compare the draft's `dt_text` with the existing published news in display order. Skip images and drafts, compare calendar dates, and use `edu_object(<id>)` if a date is unclear.
+   - Keep newer news above the new item. Insert it before the first older item, or after the last dated item if all are newer or on the same day. Keep existing same-day items in their current order, ahead of the new one. If the archive already has conflicting dates around the insertion point, show the conflict before changing the order.
+   - Skip sorting if the item is in the right place. Otherwise, take the complete current ID order, including unpublished images and drafts, and move only the relevant news IDs. A read-only `edu_object_sort(section, order=[<new-id>])` returns the complete required ID list in its validation message when the archive has other objects. Use that list as the starting order.
+   - Preview `edu_object_sort(section, order=<all IDs in new order>)`. Show the dates and headlines around the insertion point. After the user's OK, apply with `confirm_token` while the item is still a draft and check `result.verified`.
+9. Only when the user says so: `edu_object_update(id, published=true)` → preview (`published: false → true`, level `publish`) → confirm.
 
 ## Verify and errors
 
 - `result.verified: true` means it was re-read and matches. If false, show `result.mismatch` and don't retry blindly.
+- After publishing, check `edu_objects(section, pages=…)` for the expected dated neighbors and publication state. Check the same order in the public archive and the headline and photos at the item's `public_url`.
 - A body that is one bare `<p>…</p>` is stored without the `<p>` tags. That is normal.
 - "only images upload": put a link to the document instead. "could not shrink": crop the photo or ask for a smaller one.
-- Edit later with `edu_object_update(id, values={...})`. A published news item changes on the site at once, so confirm first.
+- Edit later with `edu_object_update(id, values={...})`. A published news item changes on the site at once, so confirm first. If you change `dt_text`, check its neighbors again and preview any necessary reorder.
