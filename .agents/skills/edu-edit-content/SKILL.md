@@ -5,12 +5,12 @@ description: Change content on an edu.by school site – edit page text (HTML bl
 
 # Edit site content
 
-These are **live public school websites**. Every write is planned first. The command prints what will change (`before -> after`), its level and a token, and changes nothing until you rerun it. **Show the preview to the user and get their OK before applying**, unless they already approved this exact change.
+These are **live public school websites**. Every write is planned first. The command prints what will change (`before -> after`), its level and a token, and changes nothing until you rerun it. Check the preview before applying. Requested content edits and publication, including supporting uploads and ordering, need no additional user approval. Obtain confirmation for deletion, destructive overwrites, menu or permission changes and site-wide design changes unless already authorized.
 
 | Level in the preview | Meaning | Apply with |
 |---|---|---|
 | `[edit]` | not visible on the site (unpublished object, protection, tags) | `--yes` |
-| `[publish]` | visible on the public site at once (published object, title, menu, order) | `--yes`, after the user's OK |
+| `[publish]` | visible on the public site at once (published object, title, menu, order) | `--yes` |
 | `[delete]` | moves to the trash or deletes | `--token <token from the preview>` |
 
 If the site changed after the preview, the token no longer matches (exit 3): preview again. After applying, the command re-reads the site. `Applied and verified.` means it matches. Exit 4 means applied, but the check failed: show the `mismatch`.
@@ -43,7 +43,7 @@ mkdir -p .session/work                                   # working files; .sessi
 ./edu object trash 2283                    # preview → then --token …
 ```
 
-New objects and copies are **unpublished**. Publish them once the user has checked them. Ids are reused, so take them from the command's result.
+New objects and copies are **unpublished**. Publish them when requested; leave drafts unpublished. Ids are reused, so take them from the command's result.
 
 ## Sections (menu pages)
 

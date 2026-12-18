@@ -20,7 +20,7 @@ description: Put images and documents on an edu.by school site – upload photos
 ```
 
 Then either:
-- **show it as its own object** in the section: `./edu object publish <image id>` (after the user's OK), and `object sort` to place it; or
+- **show it as its own object** in the section: `./edu object publish <image id> --yes` when requested, and `object sort` to place it; or
 - **put it into an HTML text** and leave the image object unpublished, like the site's news do: `<p style="text-align: center;"><img src="sm_full.aspx?guid=<image id>" width="800" /></p>`, then edit the text (`edu-edit-content`).
 
 Check: the upload result says `"verified": true` (the thumbnail `/sm.aspx?guid=<id>` returns `image/jpeg`).
@@ -33,7 +33,7 @@ Check: the upload result says `"verified": true` (the thumbnail `/sm.aspx?guid=<
    ./edu object add 1001/1041 --type 734 --set name="Положение о конкурсе" \
      --set format=pdf --set size=120 --set url="https://disk.yandex.by/i/…"   # preview, then --yes
    ```
-   Check the fields of the type with `./edu object show <id>` of an existing card. Publish it after the user's OK.
+   Check the fields of the type with `./edu object show <id>` of an existing card. Publish it when requested.
 3. Or a link in a text: `<a href="https://disk.yandex.by/i/…" target="_blank">Положение о конкурсе (PDF, 120 КБ)</a>`.
 
 ## Common errors

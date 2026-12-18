@@ -39,7 +39,7 @@ ASP.NET WebForms page. Everything is a **postback** of the whole form to `/explo
 
 ## Toolbar actions (postback targets)
 
-Write actions – **never run without user confirmation** (see CLAUDE.md). Verified in capture edit-2026-11-10 unless marked. Button titles verbatim. All are async postbacks of the full explorer form; the current section is `ctl00$Main_Left$GUID_CLASSIFIER`. Selected objects are passed as `ctl00$Result_Value_2 = id|id|` (trailing `|`).
+Write actions – follow the planned-write and approval policy in AGENTS.md. Verified in capture edit-2026-11-10 unless marked. Button titles verbatim. All are async postbacks of the full explorer form; the current section is `ctl00$Main_Left$GUID_CLASSIFIER`. Selected objects are passed as `ctl00$Result_Value_2 = id|id|` (trailing `|`).
 
 | Action (title) | `__EVENTTARGET` | Extra fields | Effect |
 |---|---|---|---|

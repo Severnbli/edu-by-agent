@@ -43,7 +43,7 @@ Planned writes in `api/` (`changes.Change`: plan reads only, returns before/afte
 ## 5. MCP server – done 2026-11-10
 
 `edu mcp` (`src/edu_by/mcp_server.py`), design and contract in [`docs/mcp.md`](docs/mcp.md): 8 read and 13 write tools (preview, then `confirm_token`), the skills' `mcp.md` as prompts, `knowledge/` as resources; `.mcp.json`; `tests/test_mcp.py`. Live-tested through a stdio client on a test section (since deleted). Fixed on the way: section move / delete with an id path, the create preview shows the field values, create reports fields that didn't save.
-- [ ] Claude Code permissions: allow the read tools (`mcp__edu-by__edu_session_status`, `…edu_tree`, `…edu_find_section`, `…edu_section`, `…edu_objects`, `…edu_object`, `…edu_types`, `…edu_trash_list`) in `.claude/settings.json`, keep writes on "ask" – the owner adds them (an agent may not change its own permissions).
+- [ ] Claude Code permissions: allow the read tools (`mcp__edu-by__edu_session_status`, `…edu_tree`, `…edu_find_section`, `…edu_section`, `…edu_objects`, `…edu_object`, `…edu_types`, `…edu_trash_list`) in `.claude/settings.json`, configure write-tool permissions according to the policy in AGENTS.md – the owner adds them (an agent may not change its own permissions).
 
 ## 5a. Site design refresh
 

@@ -68,13 +68,13 @@ Constructor write tools – one per planned write, all with the same contract:
 | `edu_design_delete(kind, id, force=false)` | `design.plan_delete` | delete, immediate (no trash); «Редизайн…» / «Тест…» items only unless `force` |
 | `edu_cache_clear()` | `design.plan_clear_cache` | publish, harmless |
 
-**Contract** (the confirmation step of AGENTS.md, same as the CLI's `--token`):
+**Contract** (the planned-write contract in AGENTS.md, same as the CLI's `--token`):
 
-1. Called **without** `confirm_token`: the tool plans and returns `Change.preview()` – action, target, level, before/after per field, notes, `token` – and changes nothing. The description tells the agent to show this preview to the user and ask.
+1. Called **without** `confirm_token`: the tool plans and returns `Change.preview()` – action, target, level, before/after per field, notes, `token` – and changes nothing. Check the preview before applying. Requested content edits and publication, including supporting uploads and ordering, need no additional user approval. Obtain confirmation for deletion, destructive overwrites, menu or permission changes and site-wide design changes unless already authorized.
 2. Called **with** `confirm_token`: the tool plans again and calls `change.apply(confirm_token)`. A changed site or a different request gives a new token → `TokenMismatch` → error «preview again». Returns `{"plan": preview, "result": result}`; `result.verified` is the re-read check.
 3. A `noop` plan returns the preview with `noop: true` and is never applied.
 
-Annotations: `destructiveHint: true` for delete-level tools, `idempotentHint: false` for all writes, `openWorldHint: true` (live public site). Leave write tools on "ask" in Claude Code permissions; read tools may be allowed.
+Annotations: `destructiveHint: true` for delete-level tools, `idempotentHint: false` for all writes, `openWorldHint: true` (live public site). Claude Code tool permissions are configured by the owner.
 
 Design writes (`edu_design_*`) rebuild the fields the page's JS fills before a save (template `HiddenFieldForSave` from the CSS / JS lists, module section lists) and refuse a template save when the lists can't be read. Not exposed: design export (CLI `edu design export`, a big download), design import, security/permissions, «select all» in the trash, login.
 

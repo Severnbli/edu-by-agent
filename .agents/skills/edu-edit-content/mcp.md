@@ -1,6 +1,6 @@
 # Edit site content (MCP tools)
 
-These are **live public school websites**. Every write tool, called without `confirm_token`, returns only a preview: what changes (before/after), its `level` and a `token`. **Show the preview to the user and get their OK**, then call the same tool with the same arguments and `confirm_token`.
+These are **live public school websites**. Every write tool, called without `confirm_token`, returns only a preview: what changes (before/after), its `level` and a `token`. Check the preview, then call the same tool with the same arguments and `confirm_token`. Requested content edits and publication, including supporting uploads and ordering, need no additional user approval. Obtain confirmation for deletion, destructive overwrites, menu or permission changes and site-wide design changes unless already authorized.
 
 | `level` | Meaning |
 |---|---|
