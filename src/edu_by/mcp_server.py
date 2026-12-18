@@ -39,10 +39,12 @@ INSTRUCTIONS = """\
 Tools for the edu.by site constructor of one school website (a live public site).
 
 - Every constructor write tool works in two steps. Called without `confirm_token` it changes nothing
-  and returns a preview: what changes (before/after), its level and a `token`. Show the
-  preview to the user and ask. Only after their OK call the same tool with the same
-  arguments and `confirm_token` = that token. Level `publish` is visible on the public site
-  at once; `delete` moves to the trash or deletes for good.
+  and returns a preview: what changes (before/after), its level and a `token`. Check the
+  preview and call the same tool with the same arguments and `confirm_token` = that token.
+  Requested content edits and publication, including supporting uploads and ordering, need
+  no additional user approval. Obtain confirmation for deletion, destructive overwrites,
+  menu or permission changes and site-wide design changes unless already authorized.
+  Level `publish` is visible on the public site at once; `delete` moves to the trash or deletes for good.
 - A `TokenMismatch` error means the site or the request changed: preview again.
 - `result.verified` false means the write happened but the re-read differs: tell the user.
 - "Session expired": the user must log in (`./edu session login`, they solve a captcha);
@@ -68,8 +70,9 @@ def _write(level: Literal["edit", "publish", "delete"]) -> ToolAnnotations:
 
 
 CONTRACT = (
-    " Without `confirm_token`: preview only (changes nothing) – show it to the user. "
-    "With the preview's token after the user's OK: applies, re-reads and returns `result`."
+    " Without `confirm_token`: preview only (changes nothing). "
+    "With the preview's token: applies, re-reads and returns `result`. "
+    "Follow the server instructions for when user confirmation is required."
 )
 
 

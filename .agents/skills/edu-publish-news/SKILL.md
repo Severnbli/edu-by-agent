@@ -15,10 +15,10 @@ Everything goes through `./edu` from the repo root. Write commands only preview 
 
 - **date** `dd.mm.yyyy` (required; usually the event date or today)
 - **headline** (`zag` «Заголовок»)
-- **annotation** (`name` «Аннотация»): one or two sentences shown in the news list. If the user gives none, propose one from the text and let them approve it.
-- **body text**: their text or a draft you wrote that they approved. Don't invent facts, names or numbers.
+- **annotation** (`name` «Аннотация»): one or two sentences shown in the news list. If the user gives none, write one from the supplied text.
+- **body text**: their text or a draft based on the facts they supplied. Don't invent facts, names or numbers.
 - **photos**: files inside the repo (the container sees only the repo). Put working files in `.session/work/` (`mkdir -p .session/work`; git-ignored, never committed).
-- **publish now or leave as a draft**. Default: a draft (unpublished), the user checks it first.
+- **publish now or leave as a draft**. Publish when asked to add, post or publish news; leave unpublished when a draft is requested.
 
 ## Steps
 
@@ -43,23 +43,23 @@ Everything goes through `./edu` from the repo root. Write commands only preview 
    <p style="text-align: center;"><img src="sm_full.aspx?guid=126443" width="800" /></p>
    ```
    Use plain HTML only: no scripts, no external images. Documents (PDF, DOCX) can't be uploaded. Link to them, e.g. on Yandex.Disk: `<a href="https://…">Положение (PDF)</a>`.
-5. Preview the news, then **show the preview to the user and wait for their OK**:
+5. Preview the news and check the values:
    ```bash
    ./edu object add 1001/1431/1031 --type 534 --set dt_text=10.11.2026 \
      --set zag="Заголовок" --set name="Аннотация" --set txt=@.session/work/news.html
    ```
-   On the OK, rerun with `--yes`. The result shows the new id. Don't assume ids grow: the constructor reuses old ids.
+   Rerun with `--yes`. The result shows the new id. Don't assume ids grow: the constructor reuses old ids.
 6. Cover: upload the first photo into the news object itself (same file as the first image object):
    ```bash
    ./edu object upload <news id> .session/work/photo1.jpg --shrink --yes
    ```
    For a news item without photos, skip this; the lists then show it without a picture.
-7. Check the draft: `./edu object show <news id>`. Give the user the `public_url` and the constructor to look at. The public page works only after publishing.
+7. Check the draft: `./edu object show <news id>`. Check the fields and cover before publishing. The public page works only after publishing.
 8. Before publishing, check where the item belongs in the archive. Run `./edu objects <news-section> --pages 1 --json` again, then read more pages if the insertion point is farther down. Compare the new item's `dt_text` with the dates of the existing published news in display order. Skip images and drafts. Parse the dates as calendar dates, and use `./edu object show <id>` if a date is unclear.
    - Keep newer news above the new item. Insert it before the first older news item, or after the last dated news item if all are newer or on the same day. Keep existing same-day items in their current order, ahead of the new one. If the archive already has conflicting dates around the insertion point, show the conflict before changing the order.
    - If the item is already in the right place, skip sorting. Otherwise, use the complete current object order, including unpublished images and drafts, and move only the relevant news IDs. A read-only `./edu object sort <news-section> <new-id>` returns the complete required ID list in its validation message when the archive has other objects. Take the order from that list. A paginated sample is enough to compare nearby dates but cannot be used as the sort payload.
-   - Preview with `./edu object sort <news-section> <all-ids-in-new-order>`. Show the dates and headlines around the insertion point and get the user's OK for the reorder. Apply with `--token <preview-token>` while the new item is still a draft, then verify the saved order.
-9. Publish only when the user says so:
+   - Preview with `./edu object sort <news-section> <all-ids-in-new-order>`. Check the dates and headlines around the insertion point. Apply with `--token <preview-token>` while the new item is still a draft, then verify the saved order.
+9. Publish unless the user requested a draft:
    ```bash
    ./edu object publish <news id>          # preview: published False -> True
    ./edu object publish <news id> --yes
@@ -81,12 +81,12 @@ Everything goes through `./edu` from the repo root. Write commands only preview 
 ./edu object unpublish <id> --yes                                      # take it off the site
 ```
 
-A published news item changes on the site at once (the preview says `[publish]`), so confirm with the user first. Each save sends all fields, so the publication state is kept unless you change it.
+A published news item changes on the site at once (the preview says `[publish]`), so check the preview before applying. Each save sends all fields, so the publication state is kept unless you change it.
 If you change `dt_text`, check its neighbors again and preview any necessary reorder with the same procedure.
 
 ## Cover for an existing news item
 
-The first photo of an older news item is an image object on the site: download `sm_full.aspx?guid=<image id>` from the public host (through the proxy) into `.session/work/`, then `./edu object upload <news id> <file> --shrink` (preview, `[publish]` level for a published news item: lists show the picture at once – confirm with the user first).
+The first photo of an older news item is an image object on the site: download `sm_full.aspx?guid=<image id>` from the public host (through the proxy) into `.session/work/`, then `./edu object upload <news id> <file> --shrink` (preview, `[publish]` level for a published news item: lists show the picture at once – check the preview before applying).
 
 ## Common errors
 
@@ -95,4 +95,4 @@ The first photo of an older news item is an image object on the site: download `
 - `only images upload`: a document can't be uploaded. Put a link to it in the text instead.
 - `could not shrink it under …`: the photo is too detailed. Crop it or ask for a smaller file.
 - A text that is one bare `<p>…</p>` is stored without the `<p>` tags. That is normal, the page looks the same.
-- Removing a news item is a delete-level change: `./edu object trash <id>` (preview, then `--token`). Its photos go separately.
+- Removing a news item requires user confirmation: `./edu object trash <id>` (preview, then `--token`). Its photos go separately.

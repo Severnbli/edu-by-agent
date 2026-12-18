@@ -7,14 +7,13 @@ A write operation is split in two:
 2. `Change.apply()` performs the requests, re-reads the result and reports what is there now.
 
 The `token` is a short hash of the action, the target and the before/after values. A caller
-that previews a change (CLI dry run, MCP tool without a token) shows it to the human; the
+that previews a change (CLI dry run, MCP tool without a token) checks the plan; the
 apply step re-plans and refuses if the token differs – the site changed in between, or the
-request is not the one that was shown. This is the confirmation step of CLAUDE.md, the same
-for the CLI and the MCP server.
+request differs from the preview. The CLI and MCP server share this contract.
 
 Levels: `edit` (content, unpublished objects, new sections), `publish` (visible on the public
-site), `delete` (trash, permanent delete, section delete). Callers may ask for a stronger
-confirmation for `publish` and `delete`.
+site), `delete` (trash, permanent delete, section delete). User confirmation follows the
+policy in AGENTS.md.
 """
 
 from __future__ import annotations
